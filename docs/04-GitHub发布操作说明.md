@@ -325,6 +325,8 @@ tasks.named("preBuild") {
 
 ## 3. Git 与 GitHub 操作
 
+> **两种方式任选其一**：推荐使用 Android Studio 图形界面（见 3.7），无需命令行；3.1–3.6 为命令行流程，供参考或排错。
+
 ### 3.1 提交前预览
 
 在仓库根目录执行：
@@ -408,6 +410,79 @@ git push -u origin main
 gh repo edit --add-topic android,kotlin,yolo,ppe,camerax,onnxruntime,litert,on-device-ai
 ```
 
+### 3.7 Android Studio 图形界面操作（推荐）
+
+不需要安装 `gh` 或使用命令行；方式 A 全程在 Android Studio 内完成，方式 B 仅需在 GitHub 网页创建空仓库。不同版本菜单名称略有差异。
+
+#### 3.7.1 前提
+
+- `File → Settings → Version Control → Git` 中 Git 可执行文件路径有效，点击 **Test** 显示版本号。
+- 仓库内容与 `.gitignore` 均在工作区；`.gitignore` 已生效（未跟踪文件按规则忽略）。
+
+#### 3.7.2 修正暂存区并暂存全部文件
+
+如果暂存区仍是之前 0 行的旧版本（`.gitattributes`、`LICENSE`、`NOTICE`、`README.md`），需要重新暂存：
+
+1. 打开 **Project** 视图（`Alt+1`），右键项目根目录 `hazard` → **Git → Add**（或 **Add to VCS**）。该操作会按 `.gitignore` 排除 AAR、模型、技能目录与 `assets/test/`，并把上述 4 个文件刷新为工作区最新内容。
+2. 打开 **Commit** 工具窗口（`Alt+0`，或 `View → Tool Windows → Commit`），检查列表：
+   - **应出现**：`.gitignore`、`.gitattributes`、`LICENSE`、`NOTICE`、`README.md`、`AGENTS.md`、`CLAUDE.md`、`docs/`、`scripts/`、`app/libs/README.md`、源码、资源、Gradle wrapper。
+   - **不应出现**：`.agents/`、`.claude/`、`.idea/`、`.kotlin/`、`local.properties`、`app/libs/*.aar`、`*.onnx`、`*.tflite`、`app/src/main/assets/test/`。
+3. 依次点开 `.gitattributes`、`LICENSE`、`NOTICE`、`README.md`，确认 Diff 预览有内容；若显示为空，右键 → **Unstage**，再重新勾选或再执行一次 **Git → Add**。
+4. 若右键根目录找不到 **Git → Add**：在 Commit 窗口工具栏启用 **Show Unversioned Files**，勾选全部应提交文件；或在 Project 视图逐个右键 → **Git → Add**。
+
+#### 3.7.3 首次提交
+
+在 Commit 窗口输入：
+
+```text
+Initial commit: 工地危险因素识别 Android App
+```
+
+点击 **Commit**（不要点 **Commit and Push**，此时分支名还没有改成 `main`）。
+
+#### 3.7.4 把 master 改名为 main
+
+- 点击右下角状态栏 **Git: master** → 分支列表 → 右键 `master` → **Rename...** → 输入 `main`；或
+- 打开 **Git** 工具窗口（`Alt+9`）→ **Branches** → **Local** → 右键 `master` → **Rename**。
+
+#### 3.7.5 配置 GitHub 账号
+
+1. `File → Settings → Version Control → GitHub` → 点击 `+`：
+   - **Sign in with GitHub**：浏览器授权；或
+   - **Use token**：粘贴 GitHub Personal Access Token（需要 `repo` 权限）。
+2. 若设置中没有 GitHub 选项：`Settings → Plugins → Marketplace` 安装 **GitHub** 插件。
+3. 使用 HTTPS 推送时，Git Credential Manager 也可能弹出登录/令牌输入，按提示完成。
+
+#### 3.7.6 创建公开仓库并推送
+
+**方式 A（Android Studio 内直接分享）**
+
+1. 菜单 **Git → GitHub → Share Project on GitHub**（旧版路径：`VCS → Import into Version Control → Share Project on GitHub`）。
+2. 登录 GitHub，仓库名填 `hazard`，可见性选择 **Public**（若对话框没有可见性选项，创建后在 GitHub 仓库 Settings 改为 Public）。
+3. 填写描述，点击 **Share / Push**。
+4. 若 `hazard` 已被占用，改用 `hazard-android` 或 `hazard-identification`。
+
+**方式 B（网页建空仓库 + Android Studio 推送，更可控）**
+
+1. 在 GitHub 网页 **New repository**：名称 `hazard`、可见性 **Public**，**不要**勾选 README、.gitignore、License（保持空仓库）。
+2. 复制仓库地址 `https://github.com/<你的用户名>/hazard.git`。
+3. 回到 Android Studio：**Git → Manage Remotes...** → `+` → Name 填 `origin`，URL 粘贴上面的地址 → **OK**。
+4. 菜单 **Git → Push...**（`Ctrl+Shift+K`）→ 选择 `origin`、分支 `main` → **Push**。
+5. 首次推送如提示认证，按提示登录 GitHub 或输入令牌。
+
+#### 3.7.7 验证
+
+- **Git** 工具窗口 → **Log**：应看到 `Initial commit`。
+- **Branches**：本地与远端分支均为 `main`。
+- 打开 GitHub 仓库页面：
+  - 仓库为 Public；
+  - README、LICENSE 正常显示；
+  - 文件列表中没有 `.agents/`、`.claude/`、`.idea/`、AAR、模型、`assets/test/`。
+
+#### 3.7.8 关于提交邮箱
+
+当前 Git 邮箱为 `qttyau1123@163.com`，公开仓库会显示在提交记录中。Android Studio 通常不提供修改 Git 用户邮箱的界面；如介意，可编辑 `C:\Users\qin\.gitconfig` 中 `[user]` 的 `email` 为 GitHub noreply 地址，或跳过此步。
+
 ## 4. 推送后验证
 
 ### 4.1 禁止文件检查
@@ -483,6 +558,12 @@ adb shell am start -n com.qin.hazard/.MainActivity --es image asset:test/shwd_6.
 | 推送后仓库体积过大 | 误提交模型/AAR/技能库 | 首次发布可直接删除远端仓库重建；后续用 `git rm --cached` + 历史清理工具 |
 | GitHub 页面未识别 License | LICENSE 不是标准 Apache-2.0 全文 | 重新下载官方全文，勿删改正文 |
 | Windows 下 `powershell -File` 被策略阻止 | ExecutionPolicy 限制 | 使用命令中的 `-ExecutionPolicy Bypass`，或改用 `bash scripts/fetch_assets.sh` |
+| Android Studio 的 Commit 窗口看不到 `.gitignore`/`scripts/` | 未启用显示未跟踪文件 | 在 Commit 窗口工具栏勾选 **Show Unversioned Files**，或在 Project 视图右键 → **Git → Add** |
+| 右键项目根目录没有 `Git → Add` | 菜单版本差异/目录已跟踪 | 用 Commit 窗口勾选全部应提交文件；或在 Project 视图逐个右键 → **Git → Add** |
+| `Settings` 中没有 GitHub 选项 | GitHub 插件未安装 | `Settings → Plugins → Marketplace` 安装 GitHub 插件 |
+| 找不到 `Share Project on GitHub` | 版本菜单路径不同 | 用 `VCS → Import into Version Control → Share Project on GitHub`，或改用 3.7.6 方式 B |
+| 分支列表没有 Rename | 入口差异 | 右下角 `Git: master` 右键分支，或 `Git` 工具窗口 → `Branches → Local` 右键 `master` → `Rename` |
+| 推送后发现仓库是 Private | 分享对话框未设置可见性 | GitHub 仓库 `Settings → Danger Zone → Change visibility → Public` |
 
 ## 6. 附录
 
