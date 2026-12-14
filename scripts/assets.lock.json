@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "defaultModel": "app/src/main/assets/ppe_yolov8.onnx",
+  "assets": [
+    {"path":"app/libs/onnxruntime-android-1.32.0.aar","size":59335382,"sha256":"8e8dbb412ed4939675a157702f0c1e3621b436a645af7f7244536ac20bfad628","kind":"aar","required":true,"license":"MIT","source":"Maven Central / Aliyun mirror","urls":["https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.32.0/onnxruntime-android-1.32.0.aar","https://maven.aliyun.com/repository/central/com/microsoft/onnxruntime/onnxruntime-android/1.32.0/onnxruntime-android-1.32.0.aar"]},
+    {"path":"app/src/main/assets/ppe_yolov8.onnx","size":12272535,"sha256":"acb83e8c9d17eb56cd3d3d343291d753f62cbed150ff8c983ff9b6211d1c836c","kind":"model","required":false,"license":"未明确（camthink）","source":"camthink.ai（见 docs/02-预研结果.md）","urls":[]},
+    {"path":"app/src/main/assets/yolo26n_int8w.tflite","size":3349280,"sha256":"7e38138140fada47534e1a8b409f9a7f66913c4fd0d65fc374de9a160f677357","kind":"model","required":false,"license":"AGPL-3.0","source":"https://huggingface.co/Arm/yolo26n-int8w-litert","urls":[]}
+  ]
+}

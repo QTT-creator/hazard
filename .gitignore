@@ -1,0 +1,50 @@
+# Android / Gradle / IDE
+.gradle/
+build/
+app/build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local AI skills (not part of the app; .claude/skills is a junction)
+.agents/
+.claude/
+
+# Binary dependencies fetched by scripts/fetch_assets.*
+app/libs/*.aar
+app/src/main/assets/*.onnx
+app/src/main/assets/*.tflite
+app/src/main/assets/test/
+
+# Signing / secrets
+*.jks
+*.keystore
+keystore.properties
+.env
+*.pem
+*.p12
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Python training artifacts (future training/)
+training/.venv/
+training/data/
+training/runs/
+training/weights/
+__pycache__/
+.pytest_cache/
+*.pt
+*.onnx
+*.tflite
+*.engine
+*.log

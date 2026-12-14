@@ -1,0 +1,13 @@
+{
+  "modelFile": "ppe_yolov8s.tflite",
+  "modelVersion": "v1",
+  "runtime": "litert",
+  "labelsFile": "labels/ppe5.json",
+  "inputWidth": 640,
+  "inputHeight": 640,
+  "inputLayout": "nhwc",
+  "normalize": true,
+  "outputFormat": "yolov8",
+  "outputCoordinates": "normalized",
+  "confidenceThreshold": 0.35
+}

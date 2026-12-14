@@ -1,0 +1,13 @@
+{
+  "modelFile": "yolo26n_int8w.tflite",
+  "modelVersion": "v1",
+  "runtime": "litert",
+  "labelsFile": "labels/coco.json",
+  "inputWidth": 640,
+  "inputHeight": 640,
+  "inputLayout": "nchw",
+  "normalize": true,
+  "outputFormat": "end2end",
+  "outputCoordinates": "pixels",
+  "confidenceThreshold": 0.35
+}

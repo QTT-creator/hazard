@@ -1,0 +1,13 @@
+{
+  "modelFile": "ppe_yolov8.onnx",
+  "modelVersion": "v2",
+  "runtime": "onnxruntime",
+  "labelsFile": "labels/ppe.json",
+  "inputWidth": 640,
+  "inputHeight": 640,
+  "inputLayout": "nchw",
+  "normalize": true,
+  "outputFormat": "yolov8",
+  "outputCoordinates": "pixels",
+  "confidenceThreshold": 0.35
+}

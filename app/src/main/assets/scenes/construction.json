@@ -1,0 +1,8 @@
+{
+  "name": "工地",
+  "personLabels": ["person", "Person"],
+  "helmetLabels": ["helmet", "hardhat", "Hardhat"],
+  "noHelmetLabels": ["head", "no_helmet", "no-helmet", "NO-Hardhat"],
+  "vestLabels": ["vest", "Safety Vest", "safety vest"],
+  "noVestLabels": ["no_vest", "no-vest", "NO-Safety Vest"]
+}

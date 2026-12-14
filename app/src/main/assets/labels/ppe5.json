@@ -1,0 +1,7 @@
+{
+  "helmet": 0,
+  "no-helmet": 1,
+  "no-vest": 2,
+  "person": 3,
+  "vest": 4
+}

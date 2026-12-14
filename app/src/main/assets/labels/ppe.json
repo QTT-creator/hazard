@@ -1,0 +1,12 @@
+{
+  "Hardhat": 0,
+  "Mask": 1,
+  "NO-Hardhat": 2,
+  "NO-Mask": 3,
+  "NO-Safety Vest": 4,
+  "Person": 5,
+  "Safety Cone": 6,
+  "Safety Vest": 7,
+  "machinery": 8,
+  "vehicle": 9
+}

@@ -1,0 +1,30 @@
+hazard — 工地危险因素识别 Android App
+Copyright 2026 Terry
+
+本产品包含或依赖以下第三方组件：
+
+- AndroidX、CameraX、Material Components
+  许可证：Apache License 2.0
+
+- LiteRT（Google AI Edge）
+  许可证：Apache License 2.0
+
+- ONNX Runtime
+  许可证：MIT
+  说明：onnxruntime-android AAR 不随本仓库分发，由 scripts/fetch_assets.* 从 Maven Central 下载。
+
+- Ultralytics YOLO
+  许可证：AGPL-3.0
+  说明：训练/导出工具与模型权重不随本仓库分发。
+
+- Arm YOLO26n INT8 权重
+  许可证：AGPL-3.0
+  说明：模型不随本仓库分发；来源 https://huggingface.co/Arm/yolo26n-int8w-litert
+
+- camthink PPE YOLOv8 权重
+  许可证：未明确
+  说明：模型不随本仓库分发；来源信息见 docs/02-预研结果.md。
+
+- SHWD（Safety Helmet Wearing Dataset）样图
+  许可证：未明确
+  说明：样图不随本仓库分发，使用者需自行确认许可
